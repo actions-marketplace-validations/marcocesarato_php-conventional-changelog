@@ -4,6 +4,43 @@
 All notable changes to this project will be documented in this file.
 <!-- END HEADER -->
 
+## [1.20.0](https://github.com/marcocesarato/php-conventional-changelog/compare/v1.19.1...v1.20.0) (2026-12-04)
+
+### Features
+
+* Implement --no-empty-releases option ([5bfa43](https://github.com/marcocesarato/php-conventional-changelog/commit/5bfa434a7cc854be8d250abbe1db9daefd9fd513))
+
+### Bug Fixes
+
+* Only treat the subject line as the conventional commit header in isValid() ([0f5388](https://github.com/marcocesarato/php-conventional-changelog/commit/0f5388ef5f2855f3f0d413083dc7305e9ad7da24))
+* Read the header from the current raw message in isValid() ([ee4b11](https://github.com/marcocesarato/php-conventional-changelog/commit/ee4b117db0d40f9d33030491c84a9cc36a0a127d))
+* Tiny defensive fix for version sensible commits calculation ([792335](https://github.com/marcocesarato/php-conventional-changelog/commit/7923352b295887a18c0d79de50f0aac6714cd87a))
+
+
+---
+
+## [1.19.1](https://github.com/marcocesarato/php-conventional-changelog/compare/v1.19.0...v1.19.1) (2026-10-04)
+
+### Bug Fixes
+
+
+##### Ci
+
+* Validate conventional PR titles without broken preset ([a5bf88](https://github.com/marcocesarato/php-conventional-changelog/commit/a5bf88fd4bc2c75ad4c3bc8b37d08b2b9f998c29))
+
+##### Dist
+
+* Preserve required files and follow PDS layout [#96](https://github.com/marcocesarato/php-conventional-changelog/issues/96) ([eb9359](https://github.com/marcocesarato/php-conventional-changelog/commit/eb93596de3441e594601998fdd0895e9f500cb4b))
+
+
+### Maintenance
+
+* Publish validated GitHub Releases from version tags, with changelog notes, lean ZIP and tar.gz archives, and SHA-256 checksums ([564867](https://github.com/marcocesarato/php-conventional-changelog/commit/564867ee4400ba6b837e034af54004c95baa6154))
+* Verify distribution archive contents with regression tests ([ff5291](https://github.com/marcocesarato/php-conventional-changelog/commit/ff5291becb93f10d5a4213ccbf1aef7697d73af0))
+
+
+---
+
 ## [1.19.0](https://github.com/marcocesarato/php-conventional-changelog/compare/v1.18.2...v1.19.0) (2026-09-06)
 
 ### Features

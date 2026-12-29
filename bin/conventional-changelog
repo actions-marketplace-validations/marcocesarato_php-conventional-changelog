@@ -14,7 +14,7 @@ $config = [];
 $configName = '.changelog';
 $configFiles = [
     getcwd() . '/' . $configName, // Working dir
-    __DIR__ . '/../../../' . $configName, // Project path
+    __DIR__ . '/../../../../' . $configName, // Project path
 ];
 foreach ($configFiles as $file) {
     if (is_file($file) && empty($config)) {
@@ -27,7 +27,7 @@ $command = new DefaultCommand($config);
 $commandName = $command->getName();
 
 // Run application single command
-$application = new Application('conventional-changelog', '1.19.0');
+$application = new Application('conventional-changelog', '1.20.0');
 // Symfony Console 8.0+ removed add() in favor of addCommand()
 if (method_exists($application, 'addCommand')) {
     $application->addCommand($command);

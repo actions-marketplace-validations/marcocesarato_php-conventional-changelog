@@ -2,7 +2,7 @@
 
 <h1 align="center">PHP Conventional Changelog</h1>
 
-![Version](https://img.shields.io/badge/version-1.19.0-brightgreen?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.20.0-brightgreen?style=for-the-badge)
 ![Requirements](https://img.shields.io/badge/php-%3E%3D%207.1.3-4F5D95?style=for-the-badge)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow?style=for-the-badge)](https://conventionalcommits.org)
 ![License](https://img.shields.io/github/license/marcocesarato/php-conventional-changelog?style=for-the-badge)
@@ -18,16 +18,16 @@
 
 ## Description
 
-When a new release of a software project is announced, it is convenient to generate documents that let the project 
+When a new release of a software project is announced, it is convenient to generate documents that let the project
 users know what were the changes and other relevant notes about the new project release.
 
-This package can help to automatically generate changelog and release note files, so the developers of the project 
+This package can help to automatically generate changelog and release note files, so the developers of the project
 reduce the work that is necessary to finalize and check the new release of the project.
 
 This package can generate a changelog from a project's committing history messages and metadata using composer and automate versioning
 with [**semver**](https://semver.org) and [**conventional-commits**](https://conventionalcommits.org).
 
-It provides a command that can be run from the terminal, or using composer scripts, 
+It provides a command that can be run from the terminal, or using composer scripts,
 to generate a changelog file in **markdown** for the current project.
 
 The command may take parameters that define the releases of the project that will be considered to extract the changes
@@ -179,6 +179,25 @@ put all commit logs in the latest version just created.
 The examples below use Composer's executable proxy on Linux and macOS. On Windows, replace
 `vendor/bin/conventional-changelog` with `vendor\bin\conventional-changelog.bat`. You can also run the portable
 `php vendor/bin/conventional-changelog` form on every platform.
+
+When running from a source checkout, use `php bin/conventional-changelog` or `composer changelog`.
+The executable and its autoloader live in `bin/` following the PDS skeleton convention.
+Distribution archives include `bin/`, `src/`, Composer metadata, the license, README and changelog;
+development tooling, tests and the repository's own `.changelog` configuration are excluded.
+
+### Publishing this package
+
+Maintainers generate the release commit and tag with `composer release:patch` (or the minor/major script),
+then push the commit to `main` and push its `vMAJOR.MINOR.PATCH` tag. Add the GitHub Release workflow to
+`main` before tagging a release.
+
+The **GitHub Release** workflow checks that the tagged commit belongs to `main`, runs PHPUnit, and verifies
+that the Composer and CLI versions match the tag. It publishes the matching `CHANGELOG.md` section as release
+notes, with lean ZIP and tar.gz archives and a `SHA256SUMS` file. These archives contain the package files
+listed above; GitHub's default source downloads also follow `.gitattributes`.
+
+To retry publishing an existing stable tag, run **GitHub Release** from the Actions tab and enter the tag.
+A rerun updates that release's notes and replaces its generated assets. Prerelease tags are not supported.
 
 ![](docs/images/usage.gif)
 
@@ -341,6 +360,7 @@ Options:
       --no-verify                    Bypasses the pre-commit and commit-msg hooks
       --no-tag                       Disable release auto tagging
       --no-change-without-commits    Do not apply change if no commits
+      --no-empty-releases            Do not apply change if it will result in empty release notes (no sensible commits)
       --annotate-tag[=ANNOTATE-TAG]  Make an unsigned, annotated tag object once changelog is generated [default: false]
       --sign-tag                     Make a GPG-signed tag object once changelog is generated
       --merged                       Only include commits whose tips are reachable from HEAD
